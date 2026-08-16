@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SmartFlow AI | Smart Traffic Control</title>
+
+  <meta name="description"
+        content="SmartFlow AI is an AI-powered smart traffic control system that analyzes real-time traffic and optimizes signal timings.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #172033;
+      background: #f7f9fc;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1769aa;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #172033;
+      margin-left: 25px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #1769aa;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 8% 80px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(135deg, #eaf5ff, #ffffff);
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #dceeff;
+      color: #1769aa;
+      border-radius: 30px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: #1769aa;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #526070;
+      max-width: 700px;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .primary {
+      background: #1769aa;
+      color: white;
+    }
+
+    .secondary {
+      border: 2px solid #1769aa;
+      color: #1769aa;
+      background: white;
+    }
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 50px;
+      color: #667085;
+    }
+
+    .problem {
+      background: white;
+    }
+
+    .problem-grid,
+    .benefit-grid,
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+    }
+
+    .problem .card {
+      background: #f8fafc;
+    }
+
+    .icon {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .solution {
+      background: #eef7ff;
+    }
+
+    .solution-box {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      font-size: 21px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+
+    .step {
+      text-align: center;
+      background: white;
+      padding: 25px 15px;
+      border-radius: 15px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+    }
+
+    .step-number {
+      width: 45px;
+      height: 45px;
+      margin: auto auto 15px;
+      border-radius: 50%;
+      background: #1769aa;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .impact {
+      background: #172033;
+      color: white;
+    }
+
+    .impact .section-subtitle {
+      color: #cbd5e1;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .impact-card {
+      padding: 30px;
+      border: 1px solid #39445a;
+      border-radius: 15px;
+    }
+
+    .impact-card p {
+      color: #cbd5e1;
+    }
+
+    .contact {
+      background: white;
+      text-align: center;
+    }
+
+    .contact-box {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    footer {
+      background: #0d1422;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    footer p {
+      color: #aeb8c8;
+    }
+
+    @media(max-width: 700px) {
+      nav {
+        padding: 15px 5%;
+      }
+
+      nav .links {
+        display: none;
+      }
+
+      section {
+        padding: 70px 5%;
+      }
+
+      .hero {
+        padding: 130px 5% 70px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">🚦 SmartFlow AI</div>
+
+    <div class="links">
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#how">How It Works</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="tag">
+        AI-Powered Traffic Management
+      </div>
+
+      <h1>
+        Smarter Traffic.<br>
+        <span>Faster Roads.</span><br>
+        Cleaner Cities.
+      </h1>
+
+      <p>
+        SmartFlow AI uses Artificial Intelligence and real-time
+        traffic data to automatically optimize traffic signal
+        timings and improve traffic flow.
+      </p>
+
+      <a href="#solution" class="btn primary">
+        Explore Our Solution
+      </a>
+
+      <a href="#contact" class="btn secondary">
+        Contact Us
+      </a>
+
+    </div>
+  </header>
+
+
+  <!-- PROBLEM -->
+  <section id="problem" class="problem">
+
+    <h2 class="section-title">
+      The Traffic Problem
+    </h2>
+
+    <p class="section-subtitle">
+      Traditional fixed-time traffic signals often cannot respond
+      effectively to changing traffic conditions.
+    </p>
+
+    <div class="problem-grid">
+
+      <div class="card">
+        <div class="icon">🚗</div>
+        <h3>Traffic Congestion</h3>
+        <p>
+          Long queues form when signal timings do not match
+          actual traffic demand.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⏱️</div>
+        <h3>Long Waiting Time</h3>
+        <p>
+          Drivers spend unnecessary time waiting at traffic signals.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⛽</div>
+        <h3>Fuel Wastage</h3>
+        <p>
+          Idling vehicles consume fuel while waiting in traffic.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌫️</div>
+        <h3>Air Pollution</h3>
+        <p>
+          Increased vehicle idling contributes to unnecessary emissions.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SOLUTION -->
+  <section id="solution" class="solution">
+
+    <h2 class="section-title">
+      Our Solution
+    </h2>
+
+    <p class="section-subtitle">
+      Introducing SmartFlow AI — an intelligent traffic control
+      system designed to adapt to real-time traffic conditions.
+    </p>
+
+    <div class="solution-box">
+
+      <p>
+        Our system uses cameras and Artificial Intelligence to
+        detect and analyze vehicle density at intersections.
+        Based on the traffic conditions, the system dynamically
+        adjusts traffic signal timings.
+      </p>
+
+      <br>
+
+      <p>
+        <strong>
+          Instead of traffic signals controlling traffic with
+          fixed timings, SmartFlow AI lets real-time traffic
+          conditions influence the signals.
+        </strong>
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+
+    <h2 class="section-title">
+      How SmartFlow AI Works
+    </h2>
+
+    <p class="section-subtitle">
+      From real-time traffic detection to intelligent signal optimization.
+    </p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Capture</h3>
+        <p>Traffic cameras capture real-time road conditions.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Detect</h3>
+        <p>AI detects and counts vehicles.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Analyze</h3>
+        <p>The system calculates traffic density.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Optimize</h3>
+        <p>Signal timings are adjusted automatically.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <h3>Improve</h3>
+        <p>Traffic flows more efficiently.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BENEFITS -->
+  <section id="benefits" class="solution">
+
+    <h2 class="section-title">
+      Key Benefits
+    </h2>
+
+    <div class="benefit-grid">
+
+      <div class="card">
+        <div class="icon">🚦</div>
+        <h3>Reduce Congestion</h3>
+        <p>
+          Adaptive signals respond to changing traffic conditions.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⏱️</div>
+        <h3>Save Time</h3>
+        <p>
+          Reduce unnecessary waiting at intersections.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⛽</div>
+        <h3>Save Fuel</h3>
+        <p>
+          Reduce unnecessary vehicle idling.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌱</div>
+        <h3>Support Cleaner Cities</h3>
+        <p>
+          Lower unnecessary emissions caused by prolonged idling.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Real-Time Data</h3>
+        <p>
+          Provide useful traffic information for authorities.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏙️</div>
+        <h3>Smart City Ready</h3>
+        <p>
+          Support intelligent and technology-driven transportation.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHO BENEFITS -->
+  <section>
+
+    <h2 class="section-title">
+      Who Can Benefit?
+    </h2>
+
+    <p class="section-subtitle">
+      SmartFlow AI is designed to support everyone involved in
+      urban transportation.
+    </p>
+
+    <div class="audience-grid">
+
+      <div class="card">
+        <div class="icon">🏛️</div>
+        <h3>Traffic Authorities</h3>
+        <p>
+          Manage intersections using real-time traffic information
+          and intelligent signal control.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🚘</div>
+        <h3>Daily Commuters</h3>
+        <p>
+          Experience smoother journeys with reduced waiting and congestion.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🚑</div>
+        <h3>Emergency Services</h3>
+        <p>
+          Better traffic flow can help reduce delays during emergencies.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏙️</div>
+        <h3>Smart Cities</h3>
+        <p>
+          Build more intelligent and sustainable transportation systems.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- IMPACT -->
+  <section class="impact">
+
+    <h2 class="section-title">
+      Our Impact
+    </h2>
+
+    <p class="section-subtitle">
+      AI-powered traffic management can create positive
+      social, economic, and environmental impact.
+    </p>
+
+    <div class="impact-grid">
+
+      <div class="impact-card">
+        <h3>👥 Society</h3>
+        <p>
+          Less congestion and waiting can improve the daily
+          commuting experience.
+        </p>
+      </div>
+
+      <div class="impact-card">
+        <h3>💰 Economy</h3>
+        <p>
+          Reduced travel delays and fuel wastage can help
+          reduce economic losses.
+        </p>
+      </div>
+
+      <div class="impact-card">
+        <h3>🌍 Environment</h3>
+        <p>
+          Reduced vehicle idling can contribute to lower
+          unnecessary emissions.
+        </p>
+      </div>
+
+      <div class="impact-card">
+        <h3>🏙️ Smart Cities</h3>
+        <p>
+          Intelligent traffic management supports more
+          connected and efficient cities.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FUTURE -->
+  <section>
+
+    <h2 class="section-title">
+      Future Vision
+    </h2>
+
+    <p class="section-subtitle">
+      We aim to continuously improve SmartFlow AI with advanced
+      AI and smart-city technologies.
+    </p>
+
+    <div class="benefit-grid">
+
+      <div class="card">
+        <h3>🚑 Emergency Vehicle Priority</h3>
+        <p>
+          Detect emergency vehicles and provide intelligent
+          signal priority.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>📈 Traffic Prediction</h3>
+        <p>
+          Predict future traffic patterns using historical and
+          real-time data.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>☁️ Cloud Analytics</h3>
+        <p>
+          Store and analyze traffic information through
+          cloud-based systems.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>📱 Traffic Dashboard</h3>
+        <p>
+          Provide authorities with an easy-to-use monitoring dashboard.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+
+    <div class="contact-box">
+
+      <h2 class="section-title">
+        Let's Make Traffic Smarter
+      </h2>
+
+      <p class="section-subtitle">
+        Interested in using AI to improve traffic management?
+        Get in touch with the SmartFlow AI team.
+      </p>
+
+      <!-- CHANGE THESE DETAILS -->
+      <p>
+        📧 <strong>Email:</strong>
+        smartflowai@example.com
+      </p>
+
+      <p>
+        📱 <strong>Phone:</strong>
+        +91 XXXXX XXXXX
+      </p>
+
+      <br>
+
+      <a
+        href="mailto:smartflowai@example.com"
+        class="btn primary">
+        Contact SmartFlow AI
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h3>🚦 SmartFlow AI</h3>
+
+    <p>
+      Smarter Traffic. Faster Roads. Cleaner Cities.
+    </p>
+
+    <br>
+
+    <p>
+      © 2026 SmartFlow AI. All rights reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>
